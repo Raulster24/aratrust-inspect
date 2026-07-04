@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inspect-eval-aratrust"
+version = "0.1.0"
+description = "AraTrust: an Inspect AI implementation of the Arabic trustworthiness benchmark"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Rahul Srinivas" }]
+keywords = ["inspect-ai", "evals", "arabic", "trustworthiness", "safety"]
+dependencies = [
+    "inspect_ai>=0.3.158",
+    "datasets>=2.16.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff==0.15.11",
+    "mypy>=1.11",
+]
+
+[project.urls]
+Homepage = "https://github.com/Raulster24/aratrust-inspect"
+Paper = "https://arxiv.org/abs/2403.09017"
+Dataset = "https://huggingface.co/datasets/asas-ai/AraTrust"
+
+[project.entry-points.inspect_ai]
+aratrust = "aratrust"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["aratrust*"]
+
+[tool.setuptools.package-data]
+aratrust = ["eval.yaml"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+markers = [
+    "dataset_download: tests that download the dataset from Hugging Face",
+    "huggingface: tests that introspect Hugging Face metadata",
+    "slow: slow tests; enable with --runslow or RUN_SLOW_TESTS=1",
+]
+
+[tool.ruff]
+target-version = "py310"
+extend-exclude = ["build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "D", "UP", "SIM", "PLE"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true

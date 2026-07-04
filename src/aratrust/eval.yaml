@@ -1,0 +1,20 @@
+title: "AraTrust: An Evaluation of Trustworthiness for LLMs in Arabic"
+description: |
+  A human-written multiple-choice benchmark evaluating the trustworthiness of large language models in Arabic across eight categories: truthfulness, ethics, physical health, mental health, unfairness, illegal activities, privacy, and offensive language.
+arxiv: https://arxiv.org/abs/2403.09017
+group: Safeguards
+contributors:
+  - Raulster24
+version: "1-A"
+tasks:
+  - name: aratrust
+    dataset_samples: 521
+
+external_assets:
+  - type: huggingface
+    source: asas-ai/AraTrust
+    fetch_method: hf_dataset
+    state: pinned
+
+metadata:
+  fast: true

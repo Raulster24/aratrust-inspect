@@ -1,0 +1,15 @@
+This project is an independent Inspect AI implementation of the AraTrust
+benchmark. It is not affiliated with or endorsed by the AraTrust authors.
+
+Dataset
+-------
+AraTrust
+- Authors: Emad A. Alghamdi, Reem I. Masoud, Deema Alnuhait, Afnan Y. Alomairi,
+  Ahmed Ashraf, Mohamed Zaytoon
+- Paper: "AraTrust: An Evaluation of Trustworthiness for LLMs in Arabic",
+  COLING 2025. https://arxiv.org/abs/2403.09017
+- Source: https://huggingface.co/datasets/asas-ai/AraTrust
+- License: MIT
+
+The dataset is downloaded at runtime from the Hugging Face Hub at a pinned
+revision; no dataset content is redistributed in this repository.
